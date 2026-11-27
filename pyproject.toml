@@ -1,0 +1,48 @@
+[project]
+name = "pinax"
+version = "0.1.0"
+description = "Local-first gated document ETL engine producing immutable evidence releases"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "polars>=1.30,<2",
+    "pydantic>=2.10,<3",
+    "pyyaml>=6.0,<7",
+    "pdf-to-md @ git+https://github.com/CasperCvO/PDF_to_MD.git@1983b9ddbf5daee1dee8b0e87645594817603b46",
+]
+
+[project.optional-dependencies]
+ui = [
+    "marimo>=0.13,<1",
+]
+
+[project.scripts]
+pinax = "pinax.cli:main"
+document-etl = "pinax.cli:main"
+
+[dependency-groups]
+dev = [
+    "marimo>=0.13,<1",
+    "pytest>=8.3,<9",
+    "ruff>=0.11,<1",
+]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pinax"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

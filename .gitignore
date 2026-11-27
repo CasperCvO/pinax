@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.marimo/
+__marimo__/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
